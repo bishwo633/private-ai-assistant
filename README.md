@@ -153,4 +153,6 @@ def summarize_tasks():
 - Call them from the Discord bot or cron jobs.
 - Swap models easily by changing the Ollama command.
 
---- 
+---
+
+## 🔑 
