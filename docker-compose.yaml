@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ./backend
+    container_name: private-ai-backend
+    command: uvicorn app:app --host 0.0.0.0 --port 8000
+    volumes:
+      - ./backend:/app
+    ports:
+      - "8000:8000"
+    environment:
+      # Ollama must be installed on the host or inside container
+      - OLLAMA_MODEL=llama2
+    restart: always
+
+  discord-bot:
+    build: ./discord-bot
+    container_name: private-ai-discord
+    command: python bot.py
+    volumes:
+      - ./discord-bot:/app
+    environment:
+      - DISCORD_TOKEN=${DISCORD_TOKEN}
+      - DISCORD_CHANNEL_ID=${DISCORD_CHANNEL_ID}
+      - BACKEND_URL=http://backend:8000
+    depends_on:
+      - backend
+    restart: always
+
